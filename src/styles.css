@@ -261,3 +261,21 @@ ol, ul { padding: 0; list-style: none; }
 .next-entry { grid-column: 2 / -1; grid-row: 2; display: flex; align-items: baseline; gap: 1.5rem; padding: 1.2rem 0 1.6rem; position: relative; text-decoration: none; font: 500 .85rem/1 var(--f-label); letter-spacing: .2em; color: var(--bone); }
 .next-entry::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: color-mix(in srgb, var(--bone) 35%, transparent); }
 .next-entry::after { content: ''; flex: 1; height: 1px; align-self: center; background: color-mix(in srgb, var(--bronze) 50%, transparent); }
+
+/* ───────────── II · Record ───────────── */
+
+.record { grid-template-columns: var(--margin-col) minmax(0, 40rem) minmax(2rem, 1fr) minmax(0, 36rem) var(--gutter); row-gap: 0; }
+.record .entry__head { grid-column: 2 / 5; }
+.record__body { grid-column: 2; }
+.record__body .lead { font: 300 clamp(1.3rem, 2vw, 1.6rem)/1.5 var(--f-text); color: var(--bone-hi); text-wrap: pretty; }
+.record__body h3 { margin-top: 3.2rem; margin-bottom: .8rem; font: 500 2.3rem/1 var(--f-display); color: var(--bone-hi); }
+.record__body p:not(.lead):not(.seam) { max-width: 65ch; text-wrap: pretty; }
+/* the story CG sits beside the text in the aside, in the bracketed frame, graded down toward the ink so
+   the bright daylight still reads as part of the night register; the vertical Chinese record runs beside it */
+.record__aside { grid-column: 4; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-content: start; padding-top: .5rem; }
+.record__plate { margin: 0; }
+.record__plate .frame { aspect-ratio: 1600 / 674; }
+.record__plate img { filter: brightness(.78) saturate(.82) sepia(.08); transition: filter .6s var(--ease-out); }
+.record__plate:hover img { filter: brightness(.92) saturate(.95) sepia(0); }
+.record__plate figcaption { margin-top: .7rem; font-size: .85rem; color: var(--bone-mute); max-width: 44ch; }
+.record__vertical { writing-mode: vertical-rl; font: 500 1.05rem/2 var(--f-cjk); letter-spacing: .14em; color: var(--bone-mute); max-height: 26rem; }
