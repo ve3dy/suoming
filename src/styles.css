@@ -72,6 +72,85 @@ ol, ul { padding: 0; list-style: none; }
 .skip { position: fixed; left: 1rem; top: 1rem; z-index: 100; padding: .6rem 1rem; background: var(--verm); color: var(--bone-hi); font: 500 .85rem/1 var(--f-label); letter-spacing: .1em; transform: translateY(-200%); }
 .skip:focus-visible { transform: none; }
 
+/* ───────────── Stage: fixed silk, plates, ring, rain ───────────── */
+
+.stage { position: fixed; inset: 0 0 auto 0; height: var(--stage-h); z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+.stage__silk { position: absolute; inset: 0; background: url('/assets/tex/silk.webp') 0 0 / 512px repeat; opacity: .55; }
+.stage__plate { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transition: opacity 1.1s var(--ease-out); }
+/* The hero's scene is the official splash, kept whole and at full strength, in an explicit 16:9 cover box
+   anchored 56% / 40% (her figure stays on the 56% line at every shape). The live Spine canvas maps the
+   skeleton onto this box at the offsets from tools/register_spine.py, so still and animation agree.
+   Sources: 2560 by default, 3840 on wide or dense screens, and on portrait the 1620x2880 crop laid over
+   exactly the slice of the box it came from (x 40.18%-71.82%), with the 2560 frame underneath. */
+.scene { --w: max(100vw, calc(var(--stage-h) * 16 / 9)); --h: calc(var(--w) * 9 / 16);
+  position: absolute; width: var(--w); height: var(--h); left: calc((100vw - var(--w)) * .56); top: calc((var(--stage-h) - var(--h)) * .4);
+  background: url('/assets/plates/scene.webp') 0 0 / 100% 100% no-repeat; }
+@media (min-aspect-ratio: 5 / 6) and (min-width: 1700px), (min-aspect-ratio: 5 / 6) and (min-resolution: 1.5dppx) {
+  .scene { background-image: url('/assets/plates/scene-4k.webp'); }
+}
+@media (max-aspect-ratio: 5 / 6) {
+  .scene { background: url('/assets/plates/scene-portrait.webp') 58.772% 0 / 31.641% 100% no-repeat, url('/assets/plates/scene.webp') 0 0 / 100% 100% no-repeat; }
+}
+.scene__live { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s var(--ease-out); }
+.scene__live.is-live { opacity: 1; }
+.stage__plate[data-plate='mengzhou'] { background-image: url('/assets/plates/mengzhou.webp'); background-position: 70% 50%; }
+.stage__plate[data-plate='silhouette'] { background-image: url('/assets/plates/silhouette.webp'); }
+.stage__plate[data-plate='xuanfang'] { background-image: url('/assets/plates/xuanfang.webp'); }
+.stage__plate.is-on { opacity: .5; }
+.stage__plate[data-plate='scene'].is-on { opacity: 1; }
+.stage__plate::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0%, color-mix(in srgb, var(--ink) 70%, transparent) 45%, color-mix(in srgb, var(--ink) 30%, transparent) 100%); }
+.stage__plate[data-plate='scene']::after { background:
+  linear-gradient(90deg, color-mix(in srgb, var(--ink) 88%, transparent) 0%, color-mix(in srgb, var(--ink) 55%, transparent) 30%, transparent 52%),
+  linear-gradient(0deg, var(--ink) 0%, transparent 18%), linear-gradient(180deg, color-mix(in srgb, var(--ink) 70%, transparent) 0%, transparent 14%); }
+@media (max-aspect-ratio: 5 / 6) {
+  .stage__plate[data-plate='scene']::after { background: linear-gradient(0deg, var(--ink) 0%, color-mix(in srgb, var(--ink) 80%, transparent) 30%, transparent 58%), linear-gradient(180deg, color-mix(in srgb, var(--ink) 70%, transparent) 0%, transparent 12%); }
+}
+@media (max-width: 760px) {
+  .stage__plate[data-plate='mengzhou'] { background-image: url('/assets/plates/mengzhou-sm.webp'); }
+  .stage__plate[data-plate='silhouette'] { background-image: url('/assets/plates/silhouette-sm.webp'); }
+  .stage__plate[data-plate='xuanfang'] { background-image: url('/assets/plates/xuanfang-sm.webp'); }
+  .stage__plate::after { background: color-mix(in srgb, var(--ink) 62%, transparent); }
+}
+
+.ring {
+  --d: min(calc(var(--stage-h) * 1.02), 92vw);
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  left: calc(56vw - var(--d) / 2); /* centred on her figure in the splash */
+  top: calc(var(--stage-h) * 0.46 - var(--d) / 2);
+  overflow: visible;
+  transition: opacity 1s var(--ease-out), transform 1.4s var(--ease-out);
+}
+/* while reading, the instrument steps to the right margin and drops its stars, so text leads */
+.ring .r-line, .ring [class^='s-'] { transition: opacity .6s; }
+.stage[data-mode='hero'] .ring { opacity: 0; } /* the splash carries the hero; the ring joins from entry II */
+.stage[data-mode='read'] .ring, .stage[data-mode='end'] .ring { opacity: .2; transform: translateX(50%); }
+.stage[data-mode='end'] .ring { opacity: .16; }
+.stage:not([data-mode='hero']) .ring :is(.r-line, .r-label, [class^='s-']) { opacity: 0; }
+.ring .r-label { transition: opacity .6s; }
+.ring__turn { transform-origin: 0 0; }
+.ring .r-main { fill: none; stroke: var(--bronze-hi); stroke-width: 2; }
+.ring .r-thin { fill: none; stroke: var(--bronze); stroke-width: 1; }
+.ring .r-band { fill: none; stroke: var(--bronze-dim); stroke-width: 1; opacity: .8; }
+.ring .r-tick { stroke: var(--bronze-hi); stroke-width: 1; }
+.ring .r-tick--major { stroke: #c4ab8c; stroke-width: 1.4; }
+.ring .r-label { fill: var(--bronze-hi); font: 400 15px var(--f-text); letter-spacing: .04em; text-anchor: middle; dominant-baseline: middle; }
+.ring .r-line { stroke: color-mix(in srgb, var(--bone) 45%, transparent); stroke-width: 1; fill: none; }
+.ring .s-red { fill: var(--verm-hi); }
+.ring .s-bone { fill: var(--bone); }
+.ring .s-spark { fill: #c4ab8c; }
+.ring .s-black { fill: var(--ink); stroke: var(--bone); stroke-width: 1.2; }
+.ring .r-cap { fill: var(--verm-hi); }
+
+.rain { position: absolute; left: 0; top: 0; }
+
+@media (max-width: 760px) {
+  /* geometry comes from the portrait block below; phones only quiet it further */
+  .stage[data-mode='read'] .ring, .stage[data-mode='end'] .ring { transform: none; opacity: .14; }
+  .ring .r-label { display: none; } /* too small to read at phone scale; they sat under the hero text */
+}
+
 /* ───────────── Shared register grammar ───────────── */
 
 
