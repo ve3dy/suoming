@@ -169,3 +169,31 @@ new IntersectionObserver(([e]) => {
   if (reduce) return;
   if (e.intersectionRatio >= 0.99) rain.stop(); else rain.start(); // leaving full view also fires, still intersecting
 }, { rootMargin: '0px 0px -10% 0px', threshold: 1 }).observe($('.end-line'));
+
+/* ───────── Index panel (phone menu): focus trap + Escape ───────── */
+
+const menuBtn = $('.masthead__menu');
+const panel = $('#index-panel');
+function openIndex() {
+  panel.hidden = false;
+  menuBtn.setAttribute('aria-expanded', 'true');
+  root.style.overflow = 'hidden';
+  ($('a[aria-current="true"]', panel) ?? $('a', panel)).focus({ preventScroll: true });
+}
+function closeIndex(restoreFocus = true) {
+  panel.hidden = true;
+  menuBtn.setAttribute('aria-expanded', 'false');
+  root.style.overflow = '';
+  if (restoreFocus) menuBtn.focus({ preventScroll: true });
+}
+menuBtn.addEventListener('click', openIndex);
+$('.index-panel__close').addEventListener('click', () => closeIndex());
+panel.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape') { ev.preventDefault(); closeIndex(); return; }
+  if (ev.key !== 'Tab') return;
+  const f = $$('a, button', panel);
+  const first = f[0], last = f[f.length - 1];
+  if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+  else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+});
+$$('a', panel).forEach((a) => a.addEventListener('click', () => closeIndex(false)));

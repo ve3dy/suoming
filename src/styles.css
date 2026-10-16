@@ -151,6 +151,41 @@ ol, ul { padding: 0; list-style: none; }
   .ring .r-label { display: none; } /* too small to read at phone scale; they sat under the hero text */
 }
 
+/* ───────────── Chrome: entry ticks, masthead, index ───────────── */
+
+/* the game's own page indicator: a few short rounded bars, the current one long and white */
+.ticks { position: fixed; left: clamp(.75rem, 1.4vw, 1.5rem); top: 50%; translate: 0 -50%; z-index: 20; }
+.ticks ol { display: grid; }
+.ticks a { position: relative; display: flex; align-items: center; width: 32px; height: 34px; text-decoration: none; }
+.ticks a::before { content: ''; width: 4px; height: 14px; border-radius: 2px; background: var(--bronze); transition: height .4s var(--ease-out), background-color .3s; }
+.ticks a.is-read::before { background: var(--bone-mute); }
+.ticks a[aria-current='true']::before { height: 28px; background: var(--bone-hi); }
+.ticks a:hover::before { background: var(--bone-hi); }
+.ticks span { position: absolute; left: 18px; top: 50%; translate: 0 -50%; padding: .3rem .6rem; white-space: nowrap; background: var(--panel); border: 1px solid var(--bronze-dim);
+  font: 500 .72rem/1 var(--f-label); letter-spacing: .12em; color: var(--bone); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.ticks a:hover span, .ticks a:focus-visible span { opacity: 1; }
+
+.masthead { position: fixed; z-index: 30; top: 0; right: 0; left: 0; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem var(--gutter) 1.4rem calc(var(--margin-col) * .5); pointer-events: none;
+  background: linear-gradient(var(--ink) 45%, color-mix(in srgb, var(--ink) 0%, transparent)); }
+.masthead > * { pointer-events: auto; }
+.masthead__mark { display: flex; align-items: baseline; gap: .6rem; text-decoration: none; font: 500 .78rem/1 var(--f-label); letter-spacing: .32em; text-transform: uppercase; color: var(--bone); }
+.masthead__cjk { font: 700 .95rem/1 var(--f-cjk); letter-spacing: .1em; color: var(--bone-mute); }
+.masthead__nav { display: flex; gap: clamp(1rem, 2.4vw, 2.4rem); margin-left: auto; font: 400 1rem/1 var(--f-text); }
+.masthead__nav a { text-decoration: none; color: var(--bone); padding: .4rem 0; background: linear-gradient(var(--verm-hi), var(--verm-hi)) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease-out), color .25s; }
+.masthead__nav a:hover, .masthead__nav a[aria-current='true'] { background-size: 100% 1px; color: var(--bone-hi); }
+.masthead__menu { display: none; align-items: center; gap: .5rem; font: 500 .78rem/1 var(--f-label); letter-spacing: .16em; padding: .7rem .2rem .7rem .9rem; }
+.masthead__menu .icon { width: 20px; height: 20px; }
+
+.index-panel { position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--ink) 96%, transparent); display: grid; overflow-y: auto; overscroll-behavior: contain; }
+.index-panel[hidden] { display: none; }
+.index-panel__inner { position: relative; padding: 5rem var(--gutter) 3rem; display: grid; align-content: start; gap: 2rem; }
+.index-panel__close { position: absolute; top: .9rem; right: var(--gutter); display: flex; align-items: center; gap: .5rem; padding: .7rem .2rem .7rem .9rem; font: 500 .78rem/1 var(--f-label); letter-spacing: .16em; }
+.index-panel__list { display: grid; border-top: 1px solid var(--bronze-dim); }
+.index-panel__list a { display: grid; grid-template-columns: 3.2rem 1fr; align-items: baseline; padding: .9rem 0; border-bottom: 1px solid var(--bronze-dim); text-decoration: none; font: 500 clamp(1.9rem, 8vw, 2.8rem)/1.05 var(--f-display); }
+.index-panel__list a[aria-current='true'] { color: var(--red-text); }
+.index-panel__list .num { font: 500 .8rem/1 var(--f-label); letter-spacing: .12em; color: var(--bronze-hi); }
+.index-panel__cjk { font: 900 3.5rem/1 var(--f-cjk); color: var(--bronze-dim); writing-mode: vertical-rl; justify-self: end; letter-spacing: .15em; }
+
 /* ───────────── Shared register grammar ───────────── */
 
 
