@@ -181,6 +181,42 @@ new IntersectionObserver(([e]) => {
   if (e.intersectionRatio >= 0.99) rain.stop(); else rain.start(); // leaving full view also fires, still intersecting
 }, { rootMargin: '0px 0px -10% 0px', threshold: 1 }).observe($('.end-line'));
 
+/* ───────── Tabs (panels stacked in one grid cell: no height change) ───────── */
+
+function selectPanel(panels, panel) {
+  for (const p of panels) {
+    const on = p === panel;
+    p.classList.toggle('is-on', on);
+    p.inert = !on;
+    p.removeAttribute('hidden');
+  }
+}
+
+for (const list of $$('[role="tablist"]')) {
+  const tabs = $$('[role="tab"]', list);
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const select = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    selectPanel(panels, document.getElementById(tab.getAttribute('aria-controls')));
+    if (focus) tab.focus({ preventScroll: true });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (ev) => {
+      const k = ev.key;
+      const j = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : null;
+      if (j === null) return;
+      ev.preventDefault();
+      select(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+  select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0]);
+}
+
 /* ───────── Index panel (phone menu): focus trap + Escape ───────── */
 
 const menuBtn = $('.masthead__menu');

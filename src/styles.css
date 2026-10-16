@@ -315,3 +315,24 @@ ol, ul { padding: 0; list-style: none; }
 .frame::after { right: 6px; bottom: 6px; border-right-width: 1px; border-bottom-width: 1px; }
 /* the caption is the weapon's lore in its original Chinese, as the Record section keeps its own */
 .weapon__pair figcaption { margin-top: .9rem; max-width: 36rem; font: 500 .95rem/1.95 var(--f-cjk); letter-spacing: .1em; color: var(--bone-mute); text-wrap: pretty; }
+
+/* ───────────── V · Voices: size is volume ───────────── */
+
+.voices { row-gap: clamp(3rem, calc(var(--app-h) * .08), 5.5rem); }
+.voices .entry__head { margin-bottom: 0; }
+.line figcaption { margin-top: 1rem; font-size: .85rem; color: var(--bone-mute); display: flex; flex-wrap: wrap; gap: .55rem; align-items: baseline; }
+.line--tagline blockquote { font: 300 italic clamp(1.6rem, 3.2vw, 2.7rem)/1.36 var(--f-text); color: var(--bone-hi); max-width: 30ch; text-wrap: balance; }
+.line--shout { justify-self: end; text-align: right; }
+.line--shout blockquote { font: 600 clamp(3.4rem, 9.5vw, 7rem)/0.9 var(--f-display); text-transform: uppercase; color: var(--red-text); max-width: 12ch; }
+.voices__pair { display: grid; grid-template-columns: auto 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.line--ja { display: flex; gap: 1.2rem; }
+.line--ja blockquote { writing-mode: vertical-rl; font: 500 clamp(1.4rem, 2.2vw, 1.9rem)/1.6 var(--f-ja); letter-spacing: .12em; color: var(--bone-hi); max-height: 22rem; }
+.line--ja figcaption { margin-top: 0; max-width: 24ch; align-self: end; }
+.line--greeting { align-self: center; }
+.line--greeting blockquote { font: 400 clamp(1.25rem, 2vw, 1.6rem)/1.45 var(--f-text); max-width: 34ch; }
+.intro-lines { max-width: 46rem; }
+.intro-lines blockquote { font: 400 clamp(1.15rem, 1.8vw, 1.4rem)/1.6 var(--f-text); color: var(--bone-hi); }
+.intro-lines blockquote[lang='zh-Hans'] { font-family: var(--f-sc); }
+.intro-lines blockquote[lang='ja'] { font-family: var(--f-ja); }
+.line--quiet { justify-self: end; max-width: 30rem; }
+.line--quiet blockquote { font: 300 italic 1rem/1.7 var(--f-text); color: var(--bone-mute); }
