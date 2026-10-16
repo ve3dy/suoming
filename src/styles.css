@@ -279,3 +279,12 @@ ol, ul { padding: 0; list-style: none; }
 .record__plate:hover img { filter: brightness(.92) saturate(.95) sepia(0); }
 .record__plate figcaption { margin-top: .7rem; font-size: .85rem; color: var(--bone-mute); max-width: 44ch; }
 .record__vertical { writing-mode: vertical-rl; font: 500 1.05rem/2 var(--f-cjk); letter-spacing: .14em; color: var(--bone-mute); max-height: 26rem; }
+
+/* ───────────── III · Profile ───────────── */
+
+.profile__grid { display: grid; grid-template-columns: 7.5rem minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 clamp(1.5rem, 4vw, 4rem); align-items: start; }
+.profile__icon { width: 7.5rem; height: 7.5rem; border: 1px solid var(--bronze-dim); background: var(--panel); }
+.ledger--cast { border-top: 1px solid var(--bronze); }
+.ledger--cast > div { grid-template-columns: 1fr; gap: .25rem; }
+.ledger--cast .src { display: inline-flex; vertical-align: -.2em; margin-left: .3rem; color: var(--bone-mute); }
+.inline-icon { display: inline-block; width: 2rem; height: 2rem; vertical-align: middle; margin: -.4rem .3rem -.3rem 0; }
