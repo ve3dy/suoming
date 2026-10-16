@@ -125,6 +125,17 @@ function turnRing(angle) {
   else gsap.to(ringTurn, { rotation, svgOrigin: '0 0', duration: 1.8, ease: 'power3.out', overwrite: 'auto' });
 }
 
+/* ───────── Hero: one authored entrance ───────── */
+
+if (!reduce) {
+  gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .from('.stage__plate[data-plate="scene"]', { scale: 1.06, duration: 2.8, clearProps: 'transform' }, 0)
+    .from('.hero__cjk', { clipPath: 'inset(0 0 100% 0)', duration: 1.5, clearProps: 'clipPath' }, 0.35)
+    .from('.hero__title', { clipPath: 'inset(0 100% 0 0)', duration: 1.5, clearProps: 'clipPath' }, 0.5)
+    .from('.play', { opacity: 0, duration: 1.4, clearProps: 'opacity' }, 0.9)
+    .from(['.hero .badges', '.hero__roles', '.hero__facts', '.next-entry'], { opacity: 0, y: 12, stagger: 0.07, duration: 1.1, clearProps: 'transform,opacity' }, 0.8);
+}
+
 /* ───────── Entries: ticks, ring, plates, rain ───────── */
 
 const entries = $$('.entry');

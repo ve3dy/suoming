@@ -225,3 +225,39 @@ ol, ul { padding: 0; list-style: none; }
 .js .tab-stack { display: grid; }
 .js .tab-stack > .tab-panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s; }
 .js .tab-stack > .tab-panel.is-on { visibility: visible; opacity: 1; transition: opacity .45s .05s, visibility 0s; }
+
+/* ───────────── I · Hero ───────────── */
+
+.hero { height: var(--app-h); min-height: 600px; padding: 0 0 0 max(0px, calc((100vw - var(--app-h) * 1.9) / 2)); grid-template-columns: var(--margin-col) minmax(0, 34rem) 1fr; grid-template-rows: 1fr auto; overflow: clip; }
+.hero__register { grid-column: 2; grid-row: 1; align-self: center; position: relative; display: grid; justify-items: start; padding-top: 4.5rem; }
+.hero__cjk { font: 900 clamp(4.5rem, calc(var(--app-h) * .12), 8.5rem)/1 var(--f-cjk); writing-mode: vertical-rl; letter-spacing: .06em; color: var(--bone-hi); margin-bottom: 1.4rem; padding-right: 1.6rem; border-right: 1px solid color-mix(in srgb, var(--bone) 40%, transparent); }
+.hero__title { position: relative; font: 500 clamp(4.75rem, calc(var(--app-h) * .15), 8.5rem)/0.84 var(--f-display); letter-spacing: -0.005em; text-transform: uppercase; color: var(--bone-hi); }
+.hero__roles { margin-top: 1.1rem; font-size: 1.05rem; color: var(--bone); }
+.hero__roles > span { display: block; }
+.hero__facts { margin-top: .4rem; font: 500 .8rem/1.5 var(--f-label); letter-spacing: .16em; color: var(--bone-mute); }
+
+/* rarity row and the gold attribute/weapon pills, as on the official RESONATORS and WEAPON INFO pages
+   (official star strip, icons and brush texture; the gold is darkened so white type holds contrast) */
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin-top: 1.1rem; }
+.badges__stars { height: 30px; width: auto; margin: 0 .2rem 0 -7px; }
+.pill { display: inline-flex; align-items: center; gap: .35rem; height: 30px; padding: 0 .9rem 0 .4rem; border-radius: 999px;
+  border: 1px solid #e8c77c; background: url('/assets/ui/pill-gold.webp') left center / auto 100% no-repeat, linear-gradient(180deg, #94681f, #85591b);
+  color: #fff; font: 600 .82rem/1 var(--f-text); letter-spacing: .04em; text-shadow: 0 1px 1px rgb(58 34 4 / .55); }
+.pill img { width: 20px; height: 20px; }
+
+/* Play is the official resonator page's own mark, set beside her name as the official page sets it.
+   A vertical ornament (dot pairs, a quatrefoil seal, a play glyph), no caption; the petals turn a
+   quarter on hover, as if the seal were being opened. The video frame uses the same seal. */
+.hero__name { display: flex; align-items: center; gap: clamp(.8rem, 1.6vw, 1.4rem); }
+.play { flex: none; display: grid; place-items: center; width: 44px; height: 79px; margin-top: .3em; }
+.seal { width: 100%; height: 100%; overflow: visible; }
+.seal__dots { fill: color-mix(in srgb, var(--bronze-hi) 80%, var(--bone)); }
+.seal__petals { fill: none; stroke: var(--verm-hi); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; transition: rotate .8s var(--ease-out), stroke .3s; }
+.seal__core { fill: color-mix(in srgb, var(--ink) 55%, transparent); transition: fill .3s; }
+.seal__glyph { fill: var(--bone-hi); }
+:is(.play, .player__frame):is(:hover, :focus-visible) .seal__petals { rotate: 45deg; stroke: color-mix(in srgb, var(--verm-hi) 70%, var(--bone-hi)); }
+:is(.play, .player__frame):is(:hover, :focus-visible) .seal__core { fill: var(--verm); }
+
+.next-entry { grid-column: 2 / -1; grid-row: 2; display: flex; align-items: baseline; gap: 1.5rem; padding: 1.2rem 0 1.6rem; position: relative; text-decoration: none; font: 500 .85rem/1 var(--f-label); letter-spacing: .2em; color: var(--bone); }
+.next-entry::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: color-mix(in srgb, var(--bone) 35%, transparent); }
+.next-entry::after { content: ''; flex: 1; height: 1px; align-self: center; background: color-mix(in srgb, var(--bronze) 50%, transparent); }
