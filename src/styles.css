@@ -288,3 +288,30 @@ ol, ul { padding: 0; list-style: none; }
 .ledger--cast > div { grid-template-columns: 1fr; gap: .25rem; }
 .ledger--cast .src { display: inline-flex; vertical-align: -.2em; margin-left: .3rem; color: var(--bone-mute); }
 .inline-icon { display: inline-block; width: 2rem; height: 2rem; vertical-align: middle; margin: -.4rem .3rem -.3rem 0; }
+
+/* ───────────── IV · Signature weapon ───────────── */
+
+.weapon .entry__head { margin-bottom: 1.5rem; }
+.weapon { overflow-x: clip; }
+/* WEAPON INFO: name, stars and type on the left; the full render crosses the official framed card */
+.weapon__display { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+.weapon__name { position: relative; z-index: 1; display: grid; justify-items: start; gap: .7rem; }
+.weapon__cjk { font: 900 clamp(1.1rem, 1.8vw, 1.6rem)/1 var(--f-cjk); letter-spacing: .5em; color: var(--bone-mute); }
+.weapon__title { font: 500 clamp(3rem, 6vw, 5.6rem)/.9 var(--f-display); color: var(--bone-hi); }
+.weapon__name .badges { margin-top: .3rem; }
+.weapon__card { position: relative; margin: 0; aspect-ratio: 1117 / 789; background: url('/assets/art/weapon-card.webp') center / 100% 100% no-repeat; }
+.weapon__sword { position: absolute; left: -6%; top: -16%; width: 112%; max-width: none; height: auto; pointer-events: none;
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / .45)); }
+
+.weapon__body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; margin-top: clamp(1.5rem, 4vw, 3rem); }
+.weapon__lore { font: 300 italic clamp(1.3rem, 2vw, 1.65rem)/1.5 var(--f-text); color: var(--bone-hi); max-width: 30ch; display: grid; gap: .8rem; }
+.weapon__pair { max-width: 36rem; }
+.weapon__pair .frame { aspect-ratio: 732 / 392; background: radial-gradient(ellipse 70% 90% at 68% 45%, color-mix(in srgb, var(--verm) 26%, var(--ink)), var(--ink) 75%); }
+/* a bracketed frame for cropped art: hairline bronze edge, corner marks top-left and bottom-right */
+.frame { position: relative; display: block; overflow: hidden; border: 1px solid color-mix(in srgb, var(--bronze) 60%, transparent); background: var(--panel); }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame::before, .frame::after { content: ''; position: absolute; width: 14px; height: 14px; border: 0 solid var(--bronze-hi); z-index: 1; }
+.frame::before { top: 6px; left: 6px; border-top-width: 1px; border-left-width: 1px; }
+.frame::after { right: 6px; bottom: 6px; border-right-width: 1px; border-bottom-width: 1px; }
+/* the caption is the weapon's lore in its original Chinese, as the Record section keeps its own */
+.weapon__pair figcaption { margin-top: .9rem; max-width: 36rem; font: 500 .95rem/1.95 var(--f-cjk); letter-spacing: .1em; color: var(--bone-mute); text-wrap: pretty; }
