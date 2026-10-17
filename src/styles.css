@@ -433,3 +433,98 @@ ol, ul { padding: 0; list-style: none; }
 .colophon__maker a { color: var(--bone-hi); text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, var(--verm-hi) 60%, transparent); transition: color .25s; }
 .colophon__maker a:hover { color: var(--red-text); }
 .colophon__cjk { position: absolute; right: var(--gutter); bottom: -1.2rem; font: 900 clamp(6rem, 14vw, 11rem)/1 var(--f-cjk); color: color-mix(in srgb, var(--bronze) 22%, transparent); letter-spacing: .05em; pointer-events: none; max-width: none !important; }
+
+/* ───────────── Phone ───────────── */
+
+@media (max-width: 1100px) {
+  .record { grid-template-columns: var(--margin-col) minmax(0, 1fr) var(--gutter); }
+  .record .entry__head, .record__body, .record__aside { grid-column: 2; }
+  .record__aside { margin-top: 3rem; max-width: 44rem; }
+  .profile__grid { grid-template-columns: 6rem minmax(0, 1fr); }
+  .profile__icon { width: 6rem; height: 6rem; }
+  .ledger--cast { grid-column: 2; margin-top: 2.5rem; }
+}
+
+/* Portrait screens of any width (phones, tall narrow windows, tablets upright): the figure is sized by
+   height and centred so her face sits in the upper third; the register stacks under her at the foot. */
+@media (max-aspect-ratio: 5 / 6) {
+  .ring { --d: min(150vw, calc(var(--app-h) * .8)); left: calc(50vw - var(--d) / 2); top: calc(var(--app-h) * .34 - var(--d) / 2); }
+  .hero { padding-left: 0; grid-template-columns: var(--margin-col) minmax(0, 1fr) var(--gutter); }
+  .hero__register { align-self: end; padding: 0 0 1.6rem; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: end; }
+  .hero__cjk { grid-row: 1; font-size: clamp(2.6rem, 9vw, 4.4rem); margin: 0; padding-right: .7rem; }
+  .hero__title { font-size: clamp(3.2rem, 15vw, 6.6rem); }
+  .hero__roles, .hero__facts, .badges { grid-column: 1 / -1; }
+  .play { width: 34px; height: 61px; }
+}
+
+@media (max-width: 760px) {
+  :root { --margin-col: 1.25rem; --gutter: 1.25rem; }
+  body { font-size: 1rem; }
+  .ticks { display: none; }
+  .masthead { left: 0; padding: 0 .6rem 8px 1.25rem; height: 64px; background: linear-gradient(var(--ink) 75%, color-mix(in srgb, var(--ink) 0%, transparent)); }
+  .masthead__nav { display: none; }
+  .masthead__menu { display: flex; }
+
+  .entry { padding-block: 4.5rem 3.5rem; }
+  .entry:not(.hero)::before { left: 0; }
+  /* the register numeral sits on the heading's own line, as a margin mark, never stacked above it */
+  .entry__head h2 .num { position: static; display: inline-block; vertical-align: .55em; margin-right: .75rem; }
+  .entry__head h2 { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+
+  .hero { min-height: 560px; }
+  .hero__roles { margin-top: .8rem; font-size: .95rem; line-height: 1.5; }
+  .next-entry { display: none; }
+
+  .record__vertical { display: none; }
+  .profile__grid { grid-template-columns: 1fr; }
+  .profile__icon { width: 5rem; height: 5rem; margin-bottom: 1.25rem; }
+  .ledger--cast { grid-column: 1; }
+  .ledger > div { grid-template-columns: 1fr; gap: .25rem; }
+
+  .tabs { gap: .25rem 1.3rem; }
+  .tabs [role='tab'] { letter-spacing: .1em; }
+  .hero__facts { font-size: .75rem; letter-spacing: .08em; }
+
+  .weapon__display { grid-template-columns: 1fr; gap: 2.5rem; }
+  .weapon__card { margin-inline: 2%; }
+  .weapon__body { grid-template-columns: 1fr; }
+  .weapon__lore, .weapon__pair { grid-column: 1; grid-row: auto; }
+  .line--shout { justify-self: start; text-align: left; }
+  .voices__pair { grid-template-columns: 1fr; }
+  .line--ja blockquote { max-height: 17rem; }
+
+  .gallery__bar { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+  /* the portraits swipe at one height; the two landscapes stack full width beneath, so nothing floats in empty space */
+  .gallery__row:not(.gallery__row--wide) { position: relative; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--margin-col)) calc(-1 * var(--gutter)); padding: 0 var(--gutter) .25rem var(--margin-col); scroll-padding-inline: var(--margin-col); }
+  .gallery__row::-webkit-scrollbar { display: none; }
+  .gallery__row:not(.gallery__row--wide) > li { flex: none; width: calc(var(--app-h) * .52 * var(--r)); scroll-snap-align: start; }
+  .gallery__row--wide { flex-direction: column; gap: 2rem; }
+  .gallery__row--wide > li { width: 100%; }
+
+  .channels a { grid-template-columns: 2rem 1fr; padding: 1rem .2rem; }
+  .channels a small { grid-column: 2; }
+  .colophon { margin-left: 0; padding-left: var(--gutter); }
+}
+
+/* Each entry's register line is ruled once as it arrives (1px line, transform only) */
+.js .entry:not(.hero)::before { transform: scaleX(0); transform-origin: left; transition: transform 1.4s var(--ease-out); }
+.js .entry.is-ruled::before { transform: none; }
+
+/* Phones held sideways: keep the side-by-side hero but scale the register to a short screen */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero { min-height: 0; }
+  .hero__register { padding-top: 3.2rem; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: end; }
+  .hero__cjk { grid-row: 1; font-size: 2.2rem; margin: 0; padding-right: .6rem; }
+  .hero__title { font-size: clamp(2.6rem, 12vh, 3.6rem); }
+  .hero__roles, .hero__facts, .badges { grid-column: 1 / -1; }
+  .play { width: 28px; height: 50px; }
+  .badges { margin-top: .6rem; }
+  .hero__roles { margin-top: .6rem; font-size: .85rem; line-height: 1.45; }
+  .hero__facts { display: none; }
+  .next-entry { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}
