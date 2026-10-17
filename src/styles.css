@@ -381,3 +381,22 @@ ol, ul { padding: 0; list-style: none; }
 .viewer__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .viewer__title { padding: .9rem 1rem 1rem; font-size: .95rem; color: var(--bone-mute); }
 .viewer__close { position: absolute; right: 0; bottom: calc(100% + .5rem); display: flex; align-items: center; gap: .5rem; padding: .6rem 0 .6rem .9rem; font: 500 .78rem/1 var(--f-label); letter-spacing: .16em; }
+
+/* ───────────── VII · Fan art ───────────── */
+
+/* each piece whole and uncropped, in the bracketed frame, hung in justified rows: a piece's width is its
+   aspect ratio (--r) of the row, so every piece in a row shares one height. The artist's name sits under
+   it like a gallery label. Phones get one swipeable strip of all seven with a counter and arrows. */
+.gallery__bar { display: none; }
+.gallery__track { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+.gallery__row { display: flex; gap: clamp(.9rem, 1.6vw, 1.4rem); align-items: flex-start; }
+.gallery__row > li { flex: var(--r) 1 0; min-width: 0; }
+.piece { display: block; text-decoration: none; color: inherit; }
+.piece .frame { aspect-ratio: var(--r); }
+.piece img { filter: brightness(.86); transition: filter .5s, scale .9s var(--ease-out); }
+.piece:is(:hover, :focus-visible) img { filter: brightness(1); scale: 1.015; }
+.piece__credit { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin-top: .7rem; }
+.piece__artist { font: 500 clamp(1.05rem, 1.4vw, 1.3rem)/1.2 var(--f-display); color: var(--bone-hi); overflow-wrap: anywhere; }
+.piece__src { display: inline-flex; align-items: center; gap: .25rem; flex: none; font: 500 .7rem/1 var(--f-label); letter-spacing: .14em; color: var(--bone-mute); transition: color .25s; }
+.piece__src svg { width: 12px; height: 12px; }
+.piece:is(:hover, :focus-visible) .piece__src { color: var(--bone-hi); }

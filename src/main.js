@@ -300,6 +300,36 @@ nextBtn.addEventListener('click', () => showVideo(videoIndex + 1));
 $('.deck__total').textContent = cards.length;
 showVideo(0, false);
 
+/* ───────── Fan art strip (phones): counter and arrows over the sideways scroll ───────── */
+
+const gTrack = $('.gallery__row:not(.gallery__row--wide)');
+const pieces = $$('li', gTrack);
+const [gPrev, gNext] = $$('.deck__step', $('.gallery__bar'));
+$('.gallery__total').textContent = pieces.length;
+const gStart = () => pieces[0].offsetLeft; // the strip's left padding
+function gIndex() {
+  const x = gTrack.scrollLeft + gStart();
+  let best = 0;
+  pieces.forEach((p, i) => { if (Math.abs(p.offsetLeft - x) < Math.abs(pieces[best].offsetLeft - x)) best = i; });
+  return best;
+}
+function gUpdate() {
+  const i = gIndex();
+  const end = gTrack.scrollLeft + gTrack.clientWidth >= gTrack.scrollWidth - 2;
+  $('.gallery__now').textContent = end ? pieces.length : i + 1;
+  gPrev.disabled = gTrack.scrollLeft <= 2;
+  gNext.disabled = end;
+}
+function gGo(step) {
+  const i = Math.max(0, Math.min(pieces.length - 1, gIndex() + step));
+  gTrack.scrollTo({ left: pieces[i].offsetLeft - gStart(), behavior: reduce ? 'auto' : 'smooth' });
+}
+let gTick = 0;
+gTrack.addEventListener('scroll', () => { cancelAnimationFrame(gTick); gTick = requestAnimationFrame(gUpdate); }, { passive: true });
+gPrev.addEventListener('click', () => gGo(-1));
+gNext.addEventListener('click', () => gGo(1));
+gUpdate();
+
 /* ───────── Index panel (phone menu): focus trap + Escape ───────── */
 
 const menuBtn = $('.masthead__menu');
