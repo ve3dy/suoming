@@ -217,6 +217,89 @@ for (const list of $$('[role="tablist"]')) {
   select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0]);
 }
 
+/* ───────── Video: privacy-friendly, nothing loads before a click ───────── */
+
+const embed = (id, start) => {
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1${start ? `&start=${start}` : ''}`;
+  f.title = 'YouTube video player';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  return f;
+};
+
+const viewer = $('.viewer');
+$('.hero .play').addEventListener('click', (ev) => {
+  const b = ev.currentTarget;
+  $('.viewer__frame', viewer).replaceChildren(embed(b.dataset.video, b.dataset.start));
+  $('.viewer__title', viewer).textContent = b.dataset.title;
+  viewer.showModal();
+  rain.pause();
+});
+$('.viewer__close', viewer).addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', (ev) => { if (ev.target === viewer) viewer.close(); });
+viewer.addEventListener('close', () => {
+  $('.viewer__frame', viewer).replaceChildren();
+  if (!reduce && !document.hidden) rain.play();
+});
+
+const player = $('.player');
+const frameBtn = $('.player__frame', player);
+const cards = $$('.deck__card');
+const track = $('.deck__track');
+const [prevBtn, nextBtn] = $$('.deck__step', $('.deck__bar'));
+let videoIndex = 0;
+let liveFrame = null;
+let voice = 'en'; // a card with data-ja-video carries both voices; EN is the default
+const voiceBtns = $$('.player__voice button', player);
+
+// the clip, title and thumbnail for the current card in the chosen voice
+function showing() {
+  const c = cards[videoIndex];
+  const ja = voice === 'ja' && c.dataset.jaVideo;
+  return {
+    c,
+    id: ja ? c.dataset.jaVideo : c.dataset.video,
+    title: ja ? c.dataset.jaTitle : $('.deck__title', c).textContent,
+    thumb: ja ? `/assets/video/${c.dataset.jaVideo}.webp` : $('img', c).src,
+    lang: ja ? 'ja' : $('.deck__title', c).lang,
+  };
+}
+
+frameBtn.addEventListener('click', () => {
+  const { c, id } = showing();
+  liveFrame = document.createElement('div');
+  liveFrame.className = 'player__frame';
+  liveFrame.append(embed(id, c.dataset.start));
+  frameBtn.replaceWith(liveFrame);
+});
+
+function showVideo(i, scroll = true) {
+  videoIndex = Math.max(0, Math.min(cards.length - 1, i));
+  const { c, title, thumb, lang } = showing();
+  cards.forEach((k) => k.setAttribute('aria-pressed', String(k === c)));
+  if (liveFrame) { liveFrame.replaceWith(frameBtn); liveFrame = null; }
+  $('.player__thumb', player).src = thumb;
+  $('.player__title', player).textContent = title;
+  if (lang) $('.player__title', player).lang = lang; else $('.player__title', player).removeAttribute('lang');
+  $('.player__voice', player).hidden = !c.dataset.jaVideo;
+  voiceBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.voice === voice)));
+  $('time', player).dateTime = c.dataset.date;
+  $('time', player).textContent = c.dataset.date;
+  $('.player__dur', player).textContent = c.dataset.dur;
+  $('.deck__now').textContent = videoIndex + 1;
+  prevBtn.disabled = videoIndex === 0;
+  nextBtn.disabled = videoIndex === cards.length - 1;
+  if (scroll) track.scrollTo({ left: c.parentElement.offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+}
+voiceBtns.forEach((b) => b.addEventListener('click', () => { voice = b.dataset.voice; showVideo(videoIndex, false); }));
+cards.forEach((c, i) => c.addEventListener('click', () => showVideo(i, false)));
+prevBtn.addEventListener('click', () => showVideo(videoIndex - 1));
+nextBtn.addEventListener('click', () => showVideo(videoIndex + 1));
+$('.deck__total').textContent = cards.length;
+showVideo(0, false);
+
 /* ───────── Index panel (phone menu): focus trap + Escape ───────── */
 
 const menuBtn = $('.masthead__menu');
