@@ -400,3 +400,36 @@ ol, ul { padding: 0; list-style: none; }
 .piece__src { display: inline-flex; align-items: center; gap: .25rem; flex: none; font: 500 .7rem/1 var(--f-label); letter-spacing: .14em; color: var(--bone-mute); transition: color .25s; }
 .piece__src svg { width: 12px; height: 12px; }
 .piece:is(:hover, :focus-visible) .piece__src { color: var(--bone-hi); }
+
+/* ───────────── VIII · Credits ───────────── */
+
+/* the fan artists by name only, set like a roll of credits */
+.credits__roll { display: grid; gap: 1rem; max-width: 52rem; }
+.credits__label { font: 500 .78rem/1 var(--f-label); letter-spacing: .16em; color: var(--bone-mute); }
+.credits__names { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.1em; font: 500 clamp(1.5rem, 2.6vw, 2.1rem)/1.3 var(--f-display); }
+/* CJK names in their own faces at a matched optical size beside the condensed Latin */
+.credits__names [lang='ja'] { font-family: var(--f-ja); font-size: .8em; }
+.credits__names [lang='zh-Hans'] { font-family: var(--f-sc); font-size: .8em; }
+.credits__names a { color: var(--bone-hi); text-decoration: none; transition: color .25s; }
+.credits__names a:hover { color: var(--red-text); }
+
+/* ───────────── IX · Follow + end ───────────── */
+
+.channels { display: grid; max-width: 56rem; border-top: 1px solid color-mix(in srgb, var(--bronze) 50%, transparent); }
+.channels a { display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; gap: 1rem; padding: 1.1rem .9rem; border-bottom: 1px solid color-mix(in srgb, var(--bronze) 40%, transparent); text-decoration: none; transition: background-color .35s, color .25s; }
+.channels a .icon { width: 1.5rem; height: 1.5rem; color: var(--bone-mute); transition: color .25s; }
+.channels a span { font: 500 clamp(1.8rem, 3.4vw, 2.6rem)/1 var(--f-display); color: var(--bone-hi); }
+.channels a small { font-size: .85rem; color: var(--bone-mute); }
+.channels a:hover { background-color: color-mix(in srgb, var(--verm) 22%, transparent); }
+.channels a:hover .icon { color: var(--bone-hi); }
+
+.end-line { margin-top: clamp(6rem, calc(var(--app-h) * .2), 12rem); justify-self: center; text-align: center; grid-column: 1 / -1; }
+.end-line blockquote { font: 300 italic clamp(1.4rem, 2.6vw, 2rem)/1.3 var(--f-text); color: var(--bone); }
+
+.colophon { position: relative; padding: 3rem var(--gutter) 3.5rem calc(var(--margin-col)); border-top: 1px solid color-mix(in srgb, var(--bronze) 40%, transparent); font-size: .85rem; color: var(--bone-mute); display: grid; gap: .7rem; overflow: clip; }
+.colophon p { max-width: 70ch; }
+.colophon__lead { color: var(--bone); font-size: .95rem; }
+.colophon__maker { margin-top: .6rem; color: var(--bone); }
+.colophon__maker a { color: var(--bone-hi); text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, var(--verm-hi) 60%, transparent); transition: color .25s; }
+.colophon__maker a:hover { color: var(--red-text); }
+.colophon__cjk { position: absolute; right: var(--gutter); bottom: -1.2rem; font: 900 clamp(6rem, 14vw, 11rem)/1 var(--f-cjk); color: color-mix(in srgb, var(--bronze) 22%, transparent); letter-spacing: .05em; pointer-events: none; max-width: none !important; }
