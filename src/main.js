@@ -369,3 +369,11 @@ if (!reduce && !navigator.connection?.saveData) {
     });
   }, { once: true });
 }
+
+/* ───────── Smooth scroll: desktop pointers only; touch keeps native scrolling ───────── */
+
+if (!coarse && !reduce) {
+  const lenis = new Lenis({ lerp: 0.11, anchors: true });
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
