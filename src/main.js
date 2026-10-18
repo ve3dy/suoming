@@ -357,3 +357,15 @@ panel.addEventListener('keydown', (ev) => {
   else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
 });
 $$('a', panel).forEach((a) => a.addEventListener('click', () => closeIndex(false)));
+
+/* ───────── Live scene: the official Spine idle, loaded after first paint ───────── */
+
+if (!reduce && !navigator.connection?.saveData) {
+  addEventListener('load', () => {
+    const canvas = $('.scene__live');
+    import('./live.js').then(({ startLive }) => {
+      live = startLive(canvas, $('.scene'), { coarse, onReady: () => canvas.classList.add('is-live') });
+      if (current !== 1) live?.pause();
+    });
+  }, { once: true });
+}
