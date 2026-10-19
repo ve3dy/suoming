@@ -29,8 +29,24 @@ const inlineIcons = {
       .replace(/<i data-si="([\w-]+)"><\/i>/g, (_, n) => brandSvg(n)),
 };
 
+// Discord, X and the rest only fetch absolute og:image URLs, so the share tags take the site's public
+// address at build time:  SITE_URL=https://example.com npm run build
+const shareUrls = {
+  name: 'share-urls',
+  apply: 'build',
+  transformIndexHtml(html) {
+    const site = process.env.SITE_URL?.replace(/\/$/, '');
+    if (!site) {
+      console.warn('\n[share-urls] SITE_URL not set: link previews (Discord, X) need an absolute og:image. Build with SITE_URL=https://your.site\n');
+      return html;
+    }
+    return html
+      .replace('content="/og.jpg"', `content="${site}/og.jpg"`)
+      .replace('<meta property="og:type"', `<meta property="og:url" content="${site}/">\n  <meta property="og:type"`);
+  },
+};
 
 export default defineConfig({
-  plugins: [inlineIcons],
+  plugins: [inlineIcons, shareUrls],
   build: { assetsInlineLimit: 0 },
 });
