@@ -361,13 +361,18 @@ $$('a', panel).forEach((a) => a.addEventListener('click', () => closeIndex(false
 /* ───────── Live scene: the official Spine idle, loaded after first paint ───────── */
 
 if (!reduce && !navigator.connection?.saveData) {
-  addEventListener('load', () => {
-    const canvas = $('.scene__live');
+  const canvas = $('.scene__live');
+  const plate = canvas.parentElement;
+  const focus = () => plate.classList.remove('is-loading');
+  plate.classList.add('is-loading'); // out of focus until the animation is in at full sharpness
+  // right after first paint rather than on 'load', so the Spine files download alongside the other plates, not after them
+  requestAnimationFrame(() => setTimeout(() => {
     import('./live.js').then(({ startLive }) => {
-      live = startLive(canvas, $('.scene'), { coarse, onReady: () => canvas.classList.add('is-live') });
-      if (current !== 1) live?.pause();
-    });
-  }, { once: true });
+      live = startLive(canvas, $('.scene'), { coarse, onReady: () => canvas.classList.add('is-live'), onSharp: focus });
+      if (!live) focus(); // no WebGL: the still splash stays, in focus
+      else if (current !== 1) live.pause();
+    }, focus);
+  }));
 }
 
 /* ───────── Smooth scroll: desktop pointers only; touch keeps native scrolling ───────── */

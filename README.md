@@ -65,7 +65,7 @@ All fonts are self-hosted, nothing is loaded from a font CDN.
 |---|---|
 | `src/main.js` | The armillary ring (SVG geometry), entry tracking with `IntersectionObserver`, tick navigation, accessible tabs, the video player and deck with the EN / JP voice switch, the phone fan-art strip, the phone index panel (focus trap, Escape), viewport pinning on touch devices |
 | `src/rain.js` | Canvas 2D rain that eases off when the last line is in view and comes back on scroll up |
-| `src/live.js` | Spine scene setup. Picks the 8192px atlas on large or dense screens whose GPU supports it (`MAX_TEXTURE_SIZE`), otherwise the 4096px one, and pauses when the hero is off screen or the tab is hidden |
+| `src/live.js` | Spine scene setup. Downloads the atlas, skeleton and texture in parallel and decodes the texture off the main thread with `createImageBitmap`. The animation starts on the 4096px texture, and on large or dense screens whose GPU supports it (`MAX_TEXTURE_SIZE`) the 8192px one is swapped in once it arrives. The hero stays slightly blurred until the animation runs at full sharpness, and it pauses when the hero is off screen or the tab is hidden |
 
 ### Platform features
 

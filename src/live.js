@@ -3,30 +3,41 @@
 // skeleton that falls inside it, using where the skeleton's bounds sit on the 16:9 backdrop (measured by
 // tools/register_spine.py). Loaded lazily after first paint; never on reduced motion or Save-Data.
 import {
-  AssetManager, AtlasAttachmentLoader, AnimationState, AnimationStateData,
-  Physics, SceneRenderer, Skeleton, SkeletonJson,
+  AtlasAttachmentLoader, AnimationState, AnimationStateData, GLTexture,
+  Physics, SceneRenderer, Skeleton, SkeletonJson, TextureAtlas,
 } from '@esotericsoftware/spine-webgl';
 
 const BASE = '/assets/spine/';
-// the atlas is the official one upscaled 4x per part, face repainted from the splash
-// (tools/upscale_atlas.py): 8192px on fine pointers with big or dense screens whose GPU takes it
-// (the same rule as the 3840 backdrop), otherwise the 4096px page
-const HD = { atlas: 'suoming-hd.atlas', buffer: 4096, dpr: 2 };
-const SD = { atlas: 'suoming.atlas', buffer: 2048, dpr: 1.5 };
+// the atlas is the official one upscaled 4x per part, face repainted from the splash (tools/upscale_atlas.py).
+// Its coordinates are in a 2048px space, so the 4096 and 8192px pages share one atlas file. The scene starts
+// on the 4096px page; fine pointers with big or dense screens whose GPU takes it (the same rule as the 3840
+// backdrop) then swap in the 8192px page once it has downloaded, so the motion never waits on the big file.
+// (A 2048px first page started sooner but read visibly soft beside the sharp splash.)
+const SD = { texture: 'suoming.webp', buffer: 2048, dpr: 1.5 };
+const HD = { texture: 'suoming-hd.webp', buffer: 4096, dpr: 2 };
+
+const get = (file, as) => fetch(BASE + file).then((r) => {
+  if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
+  return r[as]();
+});
+// decoded off the main thread, so neither page stalls the hero while it unpacks
+const bitmap = (file) => get(file, 'blob').then((b) => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));
 // skeleton bounds as fractions of the backdrop box (.scene)
 const FIT = { left: 0.16088, top: -0.11117, width: 0.88772, height: 1.5584 };
 
-export function startLive(canvas, scene, { coarse, onReady } = {}) {
+// onReady: the animation is drawing. onSharp: it is drawing at its final sharpness, or never will (a load failed).
+export function startLive(canvas, scene, { coarse, onReady, onSharp } = {}) {
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false });
   if (!gl) return null;
   // a lost context (GPU reset, memory pressure) falls back to the still splash underneath
   canvas.addEventListener('webglcontextlost', () => { pause(); canvas.classList.remove('is-live'); });
   const big = innerWidth >= 1700 || devicePixelRatio >= 1.5;
-  const tier = !coarse && big && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192 ? HD : SD;
+  let tier = SD;
+  const hd = !coarse && big && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192;
   const renderer = new SceneRenderer(canvas, gl, true);
-  const assets = new AssetManager(gl, BASE);
-  assets.loadTextureAtlas(tier.atlas);
-  assets.loadJson('suoming.json');
+  // atlas, skeleton and texture download in parallel (Spine's AssetManager would wait for the atlas before
+  // asking for the texture)
+  const loading = Promise.all([get('suoming.atlas', 'text'), get('suoming.json', 'json'), bitmap(SD.texture)]);
 
   let skeleton, state, bounds, view, raf = 0, last = 0, running = false, ready = false, wanted = true;
 
@@ -67,10 +78,10 @@ export function startLive(canvas, scene, { coarse, onReady } = {}) {
     if (running) raf = requestAnimationFrame(frame);
   }
 
-  function boot() {
-    if (!assets.isLoadingComplete()) { requestAnimationFrame(boot); return; }
-    if (assets.hasErrors()) { console.warn('live scene failed to load', assets.getErrors()); return; }
-    const data = new SkeletonJson(new AtlasAttachmentLoader(assets.require(tier.atlas))).readSkeletonData(assets.require('suoming.json'));
+  function boot([atlasText, json, image]) {
+    const atlas = new TextureAtlas(atlasText);
+    for (const page of atlas.pages) page.setTexture(new GLTexture(gl, image));
+    const data = new SkeletonJson(new AtlasAttachmentLoader(atlas)).readSkeletonData(json);
     skeleton = new Skeleton(data);
     skeleton.setToSetupPose();
     skeleton.updateWorldTransform(Physics.update);
@@ -80,7 +91,19 @@ export function startLive(canvas, scene, { coarse, onReady } = {}) {
     size();
     ready = true;
     onReady?.();
+    if (!hd) onSharp?.();
     if (wanted) play();
+    return atlas;
+  }
+
+  // the sharper page replaces the running one in place; the next frame draws with it
+  function upgrade(page, image) {
+    const old = page.texture;
+    page.setTexture(new GLTexture(gl, image));
+    old.dispose();
+    tier = HD;
+    size();
+    onSharp?.();
   }
 
   function play() {
@@ -92,6 +115,10 @@ export function startLive(canvas, scene, { coarse, onReady } = {}) {
   }
   function pause() { wanted = false; running = false; cancelAnimationFrame(raf); }
 
-  requestAnimationFrame(boot);
+  loading.then(boot).then(
+    (atlas) => hd && bitmap(HD.texture).then((image) => upgrade(atlas.pages[0], image))
+      .catch((err) => { onSharp?.(); console.warn('sharper live scene failed to load, keeping the 4096px one', err); }),
+    (err) => { onSharp?.(); console.warn('live scene failed to load', err); },
+  );
   return { play, pause, resize: () => ready && size() };
 }
