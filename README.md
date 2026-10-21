@@ -4,6 +4,8 @@
 
 <p align="center">An unofficial fan-made introduction site for Suoming from Wuthering Waves.<br>A single page built with Vite and plain HTML, CSS and JavaScript, with no framework.</p>
 
+<p align="center"><a href="https://suoming.pages.dev"><b>suoming.pages.dev</b></a></p>
+
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/desktop-hero.jpg" alt="Hero on desktop" width="100%"></td>
@@ -40,7 +42,7 @@ No framework and no CSS or UI library: one `index.html`, one stylesheet and a fe
 
 | Package | Version | Used for |
 |---|---|---|
-| [`@esotericsoftware/spine-webgl`](https://esotericsoftware.com/spine-runtimes) | 4.2.120 | Plays the official Spine idle animation over the hero splash in WebGL; loaded lazily after first paint, skipped on reduced motion and Save-Data |
+| [`@esotericsoftware/spine-webgl`](https://esotericsoftware.com/spine-runtimes) | 4.2.120 | Plays the official Spine idle animation over the hero splash in WebGL. Loaded lazily after first paint, skipped on reduced motion and Save-Data |
 | [`gsap`](https://gsap.com) | 3.15 | Hero entrance timeline and the armillary ring turning to each entry |
 | [`lenis`](https://lenis.darkroom.engineering) | 1.3 | Smooth wheel scrolling, desktop pointers only (touch keeps native scrolling) |
 | [`lucide`](https://lucide.dev) | 1.57 | Interface icons, inlined at build time |
@@ -53,9 +55,9 @@ No framework and no CSS or UI library: one `index.html`, one stylesheet and a fe
 | Imbue (variable, optical size) | [`@fontsource-variable/imbue`](https://fontsource.org/fonts/imbue) 5.3 | Condensed display headings |
 | Spectral 300 / 400 / 500, italic | [`@fontsource/spectral`](https://fontsource.org/fonts/spectral) 5.3 | Body text and quotes |
 | Spectral SC 500 | [`@fontsource/spectral-sc`](https://fontsource.org/fonts/spectral-sc) 5.3 | Small-caps labels and numerals |
-| Noto Serif TC, SC and JP | Subset by `tools/cjk_fonts.py` into `src/fonts/*.woff2` | Chinese and Japanese text; each file holds only the characters on the page, a few KB each |
+| Noto Serif TC, SC and JP | Subset by `tools/cjk_fonts.py` into `src/fonts/*.woff2` | Chinese and Japanese text. Each file holds only the characters on the page, a few KB each |
 
-All fonts are self-hosted; nothing is loaded from a font CDN.
+All fonts are self-hosted, nothing is loaded from a font CDN.
 
 ### Hand-written modules
 
@@ -63,7 +65,7 @@ All fonts are self-hosted; nothing is loaded from a font CDN.
 |---|---|
 | `src/main.js` | The armillary ring (SVG geometry), entry tracking with `IntersectionObserver`, tick navigation, accessible tabs, the video player and deck with the EN / JP voice switch, the phone fan-art strip, the phone index panel (focus trap, Escape), viewport pinning on touch devices |
 | `src/rain.js` | Canvas 2D rain that eases off when the last line is in view and comes back on scroll up |
-| `src/live.js` | Spine scene setup: picks the 8192px atlas on large or dense screens whose GPU supports it (`MAX_TEXTURE_SIZE`), otherwise the 4096px one; pauses when the hero is off screen or the tab is hidden |
+| `src/live.js` | Spine scene setup. Picks the 8192px atlas on large or dense screens whose GPU supports it (`MAX_TEXTURE_SIZE`), otherwise the 4096px one, and pauses when the hero is off screen or the tab is hidden |
 
 ### Platform features
 
@@ -71,8 +73,8 @@ All fonts are self-hosted; nothing is loaded from a font CDN.
 |---|---|
 | CSS | Custom properties, Grid, `clamp()` fluid sizing, `color-mix()`, `aspect-ratio`, `writing-mode` for vertical CJK, `text-wrap`, scroll snap, `svh`/`lvh` units, `prefers-reduced-motion` |
 | HTML | `<dialog>` for the video viewer, ARIA tabs (`role="tablist"`, `aria-selected`), `aria-pressed` toggles, `inert`, responsive images with `srcset`/`sizes` and `media`-scoped preloads |
-| Video | YouTube embeds through `youtube-nocookie.com`; nothing from YouTube loads until a video is clicked, and thumbnails are self-hosted |
-| Images | WebP throughout; the hero splash ships at 2560px, 3840px and a portrait crop, chosen by screen size and density |
+| Video | YouTube embeds through `youtube-nocookie.com`. Nothing from YouTube loads until a video is clicked, and thumbnails are self-hosted |
+| Images | WebP throughout. The hero splash ships at 2560px, 3840px and a portrait crop, chosen by screen size and density |
 
 ### Asset tooling (offline, optional)
 
@@ -80,6 +82,7 @@ All fonts are self-hosted; nothing is loaded from a font CDN.
 |---|---|
 | Python with [fontTools](https://github.com/fonttools/fonttools) + Brotli | Instancing the Noto Serif CJK variable fonts and subsetting them to WOFF2 |
 | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (ncnn-vulkan, `realesrgan-x4plus-anime`) | 4x upscaling the official Spine atlas part by part |
+| Node.js with `@esotericsoftware/spine-core` | Mapping the face parts of the skeleton onto the splash (`face_map.mjs`) |
 | OpenCV, NumPy | Registering the Spine scene on the splash and repainting the face parts from it |
 
 ## Project layout
@@ -123,7 +126,7 @@ The build goes to `dist/`. `SITE_URL` turns `og:image` and `og:url` into absolut
 
 ## Asset tools (optional)
 
-These are only needed to regenerate assets; the generated files are already committed.
+These are only needed to regenerate assets. The generated files are already committed.
 
 ```sh
 python -m venv .venv
@@ -135,4 +138,4 @@ python -m venv .venv
 
 ## Credits
 
-Wuthering Waves, Suoming and all official art, animation and video are © Kuro Games. Fan art belongs to the artists named on the page; each piece links to its original post. This site is not affiliated with Kuro Games.
+Wuthering Waves, Suoming and all official art, animation and video are © Kuro Games. Fan art belongs to the artists named on the page, and each piece links to its original post. This site is not affiliated with Kuro Games.
