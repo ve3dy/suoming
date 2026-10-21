@@ -16,7 +16,8 @@ const BASE = '/assets/spine/';
 const SD = { texture: 'suoming.webp', buffer: 2048, dpr: 1.5 };
 const HD = { texture: 'suoming-hd.webp', buffer: 4096, dpr: 2 };
 
-const get = (file, as) => fetch(BASE + file).then((r) => {
+// low priority: the hero splash (preloaded with fetchpriority="high") always wins the bandwidth on slow links
+const get = (file, as) => fetch(BASE + file, { priority: 'low' }).then((r) => {
   if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
   return r[as]();
 });
@@ -29,8 +30,8 @@ const FIT = { left: 0.16088, top: -0.11117, width: 0.88772, height: 1.5584 };
 export function startLive(canvas, scene, { coarse, onReady, onSharp } = {}) {
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false });
   if (!gl) return null;
-  // a lost context (GPU reset, memory pressure) falls back to the still splash underneath
-  canvas.addEventListener('webglcontextlost', () => { pause(); canvas.classList.remove('is-live'); });
+  // a lost context (GPU reset, memory pressure) falls back to the still splash underneath, in focus
+  canvas.addEventListener('webglcontextlost', () => { pause(); canvas.classList.remove('is-live'); onSharp?.(); });
   const big = innerWidth >= 1700 || devicePixelRatio >= 1.5;
   let tier = SD;
   const hd = !coarse && big && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192;
