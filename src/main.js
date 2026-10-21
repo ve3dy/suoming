@@ -129,7 +129,6 @@ function turnRing(angle) {
 
 if (!reduce) {
   gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from('.stage__plate[data-plate="scene"]', { scale: 1.06, duration: 2.8, clearProps: 'transform' }, 0)
     .from('.hero__cjk', { clipPath: 'inset(0 0 100% 0)', duration: 1.5, clearProps: 'clipPath' }, 0.35)
     .from('.hero__title', { clipPath: 'inset(0 100% 0 0)', duration: 1.5, clearProps: 'clipPath' }, 0.5)
     .from('.play', { opacity: 0, duration: 1.4, clearProps: 'opacity' }, 0.9)
