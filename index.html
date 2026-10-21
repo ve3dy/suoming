@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/plates/scene-blur.webp" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/plates/scene-portrait.webp" media="(max-aspect-ratio: 5/6)" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/plates/scene.webp" media="(min-aspect-ratio: 5/6) and (max-width: 1699px) and (max-resolution: 1.49dppx)" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/plates/scene-4k.webp" media="(min-aspect-ratio: 5/6) and (min-width: 1700px), (min-aspect-ratio: 5/6) and (min-resolution: 1.5dppx)" fetchpriority="high">
@@ -34,7 +35,7 @@ MOTION: one hero draw-in (splash settles, then name), ring turns on entry change
 
 <div class="stage" aria-hidden="true">
   <div class="stage__silk"></div>
-  <div class="stage__plate" data-plate="scene"><div class="scene"></div><canvas class="scene__live"></canvas></div>
+  <div class="stage__plate is-loading" data-plate="scene"><div class="scene"></div><canvas class="scene__live"></canvas><div class="scene scene--veil"></div></div>
   <div class="stage__plate" data-plate="mengzhou"></div>
   <div class="stage__plate" data-plate="silhouette"></div>
   <div class="stage__plate" data-plate="xuanfang"></div>

@@ -125,7 +125,7 @@ export function startLive(canvas, scene, { coarse, onReady, onSharp } = {}) {
     // revealed only once it is drawing steadily; in focus a few frames after the sharper page is in
     if (++drawn === 3) {
       onReady?.();
-      if (!hd) setTimeout(() => onSharp?.(), 700); // after most of the fade-in, so the blur lifts while it plays
+      if (!hd) setTimeout(() => onSharp?.(), 850); // once the canvas has faded in under the veil, so the veil lifts off a playing scene
     }
     if (sharpIn && --sharpIn === 0) onSharp?.();
     if (running) raf = requestAnimationFrame(frame);

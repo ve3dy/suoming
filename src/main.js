@@ -360,17 +360,10 @@ $$('a', panel).forEach((a) => a.addEventListener('click', () => closeIndex(false
 
 /* ───────── Live scene: the official Spine idle, loaded after first paint ───────── */
 
+const heroPlate = $('.stage__plate[data-plate="scene"]');
+const focus = () => heroPlate.classList.remove('is-loading'); // dissolves the Gaussian veil (styles.css)
 if (!reduce && !navigator.connection?.saveData) {
   const canvas = $('.scene__live');
-  const plate = canvas.parentElement;
-  // the layer hint stays until the blur has fully lifted, then goes so the hero is a plain layer again
-  const focus = () => {
-    if (!plate.classList.contains('is-loading')) return;
-    plate.classList.add('is-focusing');
-    plate.classList.remove('is-loading');
-    plate.addEventListener('transitionend', (e) => e.propertyName === 'filter' && plate.classList.remove('is-focusing'));
-  };
-  plate.classList.add('is-loading'); // out of focus until the animation is in at full sharpness
   // right after first paint rather than on 'load', so the Spine files download alongside the other plates, not after them
   requestAnimationFrame(() => setTimeout(() => {
     import('./live.js').then(({ startLive }) => {
@@ -379,7 +372,7 @@ if (!reduce && !navigator.connection?.saveData) {
       else if (current !== 1) live.pause();
     }, focus);
   }));
-}
+} else focus(); // no animation coming: the still splash is the hero
 
 /* ───────── Smooth scroll: desktop pointers only; touch keeps native scrolling ───────── */
 

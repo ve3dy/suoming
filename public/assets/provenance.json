@@ -415,6 +415,15 @@
     "changes": "Full splash scene resized to 3840x2160 for wide and high-density screens."
   },
   {
+    "file": "plates/scene-blur.webp",
+    "kind": "official",
+    "source_url": "supplied by the site owner (wallhaven-212pky.jpg, 10240x5760 upscale of the official Suoming splash art)",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Suoming_Splash_Art.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "From plates/scene-4k.webp: reduced to 960x540, Gaussian blur sigma 6 px with edge-extended borders, WebP q95. Shown as an out-of-focus veil over the hero while the live scene loads."
+  },
+  {
     "file": "plates/scene-portrait.webp",
     "kind": "official",
     "source_url": "supplied by the site owner (wallhaven-212pky.jpg, 10240x5760 upscale of the official Suoming splash art)",
