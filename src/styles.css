@@ -100,8 +100,10 @@ ol, ul { padding: 0; list-style: none; }
    when scripts run; without them, or with reduced motion, the still splash is the hero. */
 .scene.scene--veil { background: url('/assets/plates/scene-blur.webp') 0 0 / 100% 100% no-repeat; opacity: 0; transition: opacity 1.6s ease-in-out; }
 @media (scripting: enabled) {
-  .stage__plate.is-loading .scene--veil { opacity: 1; transition: none; }
+  /* the script lifts it; if the script never runs (blocked, failed to load) it lifts on its own after 10 s */
+  .stage__plate.is-loading .scene--veil { opacity: 1; transition: none; animation: veil-out 1.6s ease-in-out 10s forwards; }
 }
+@keyframes veil-out { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .scene--veil { display: none; }
 }
