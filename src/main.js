@@ -363,7 +363,13 @@ $$('a', panel).forEach((a) => a.addEventListener('click', () => closeIndex(false
 if (!reduce && !navigator.connection?.saveData) {
   const canvas = $('.scene__live');
   const plate = canvas.parentElement;
-  const focus = () => plate.classList.remove('is-loading');
+  // the layer hint stays until the blur has fully lifted, then goes so the hero is a plain layer again
+  const focus = () => {
+    if (!plate.classList.contains('is-loading')) return;
+    plate.classList.add('is-focusing');
+    plate.classList.remove('is-loading');
+    plate.addEventListener('transitionend', (e) => e.propertyName === 'filter' && plate.classList.remove('is-focusing'));
+  };
   plate.classList.add('is-loading'); // out of focus until the animation is in at full sharpness
   // right after first paint rather than on 'load', so the Spine files download alongside the other plates, not after them
   requestAnimationFrame(() => setTimeout(() => {
