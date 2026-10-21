@@ -21,12 +21,46 @@ const get = (file, as) => fetch(BASE + file, { priority: 'low' }).then((r) => {
   if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
   return r[as]();
 });
+const DECODE = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
 // decoded off the main thread, so neither page stalls the hero while it unpacks
-const bitmap = (file) => get(file, 'blob').then((b) => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));
+const bitmap = (file) => get(file, 'blob').then((b) => createImageBitmap(b, DECODE));
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+// A texture whose pixels go up to the GPU in horizontal strips of about 8 MB, one per animation frame. One
+// texImage2D of a whole 4096 or 8192px page (64 or 256 MB) holds the main thread long enough to drop frames,
+// which read as a pop just as the scene appears or sharpens.
+class StripTexture extends GLTexture {
+  update() { // allocate only; fill() supplies the pixels
+    const gl = this.context.gl;
+    if (!this.texture) this.texture = gl.createTexture();
+    this.bind();
+    const { width, height } = this.getImage();
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  async fill() {
+    const gl = this.context.gl, image = this.getImage();
+    const rows = Math.max(64, (8 << 20) / (image.width * 4));
+    for (let y = 0; y < image.height; y += rows) {
+      const strip = await createImageBitmap(image, 0, y, image.width, Math.min(rows, image.height - y), DECODE);
+      await nextFrame();
+      this.bind();
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, gl.RGBA, gl.UNSIGNED_BYTE, strip);
+      strip.close();
+    }
+    image.close(); // the GPU holds the pixels now; free the decoded copy
+    return this;
+  }
+}
+
 // skeleton bounds as fractions of the backdrop box (.scene)
 const FIT = { left: 0.16088, top: -0.11117, width: 0.88772, height: 1.5584 };
 
-// onReady: the animation is drawing. onSharp: it is drawing at its final sharpness, or never will (a load failed).
+// onReady: the animation is drawing steadily. onSharp: it is drawing at its final sharpness, or never will
+// (a load failed). The page fades the scene in on the first and out of focus-blur on the second.
 export function startLive(canvas, scene, { coarse, onReady, onSharp } = {}) {
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false });
   if (!gl) return null;
@@ -41,6 +75,7 @@ export function startLive(canvas, scene, { coarse, onReady, onSharp } = {}) {
   const loading = Promise.all([get('suoming.atlas', 'text'), get('suoming.json', 'json'), bitmap(SD.texture)]);
 
   let skeleton, state, bounds, view, raf = 0, last = 0, running = false, ready = false, wanted = true;
+  let drawn = 0, swap = null, sharpIn = 0;
 
   function size() {
     const cw = canvas.offsetWidth, ch = canvas.offsetHeight;
@@ -60,6 +95,17 @@ export function startLive(canvas, scene, { coarse, onReady, onSharp } = {}) {
   }
 
   function frame(t) {
+    // the sharper page goes in at the top of a frame, resize included, so no cleared canvas is ever shown
+    if (swap) {
+      const { page, texture } = swap;
+      swap = null;
+      const old = page.texture;
+      page.setTexture(texture);
+      old.dispose();
+      tier = HD;
+      size();
+      sharpIn = 3;
+    }
     const dt = Math.min((t - last) / 1000, 0.05);
     last = t;
     state.update(dt);
@@ -76,13 +122,20 @@ export function startLive(canvas, scene, { coarse, onReady, onSharp } = {}) {
     renderer.begin();
     renderer.drawSkeleton(skeleton, false);
     renderer.end();
+    // revealed only once it is drawing steadily; in focus a few frames after the sharper page is in
+    if (++drawn === 3) {
+      onReady?.();
+      if (!hd) setTimeout(() => onSharp?.(), 700); // after most of the fade-in, so the blur lifts while it plays
+    }
+    if (sharpIn && --sharpIn === 0) onSharp?.();
     if (running) raf = requestAnimationFrame(frame);
   }
 
-  function boot([atlasText, json, image]) {
+  async function boot([atlasText, json, image]) {
     const atlas = new TextureAtlas(atlasText);
-    for (const page of atlas.pages) page.setTexture(new GLTexture(gl, image));
     const data = new SkeletonJson(new AtlasAttachmentLoader(atlas)).readSkeletonData(json);
+    const texture = await new StripTexture(gl, image).fill();
+    for (const page of atlas.pages) page.setTexture(texture);
     skeleton = new Skeleton(data);
     skeleton.setToSetupPose();
     skeleton.updateWorldTransform(Physics.update);
@@ -91,20 +144,8 @@ export function startLive(canvas, scene, { coarse, onReady, onSharp } = {}) {
     state.setAnimation(0, 'idle', true);
     size();
     ready = true;
-    onReady?.();
-    if (!hd) onSharp?.();
     if (wanted) play();
     return atlas;
-  }
-
-  // the sharper page replaces the running one in place; the next frame draws with it
-  function upgrade(page, image) {
-    const old = page.texture;
-    page.setTexture(new GLTexture(gl, image));
-    old.dispose();
-    tier = HD;
-    size();
-    onSharp?.();
   }
 
   function play() {
@@ -117,7 +158,8 @@ export function startLive(canvas, scene, { coarse, onReady, onSharp } = {}) {
   function pause() { wanted = false; running = false; cancelAnimationFrame(raf); }
 
   loading.then(boot).then(
-    (atlas) => hd && bitmap(HD.texture).then((image) => upgrade(atlas.pages[0], image))
+    (atlas) => hd && bitmap(HD.texture).then((image) => new StripTexture(gl, image).fill())
+      .then((texture) => { swap = { page: atlas.pages[0], texture }; })
       .catch((err) => { onSharp?.(); console.warn('sharper live scene failed to load, keeping the 4096px one', err); }),
     (err) => { onSharp?.(); console.warn('live scene failed to load', err); },
   );
