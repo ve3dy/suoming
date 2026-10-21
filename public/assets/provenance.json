@@ -1,0 +1,498 @@
+[
+  {
+    "file": "plates/mengzhou.webp",
+    "kind": "derived",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/c/c1/Mengzhou.png/revision/latest?cb=20260626150837&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Mengzhou.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Greyscale then duotone LUT ink #0E0C0D > #2A221D > bronze #6F5A4A > muted bone #A89888 (gamma 1.15); resized 1920/960."
+  },
+  {
+    "file": "plates/mengzhou-sm.webp",
+    "kind": "derived",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/c/c1/Mengzhou.png/revision/latest?cb=20260626150837&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Mengzhou.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Greyscale then duotone LUT ink #0E0C0D > #2A221D > bronze #6F5A4A > muted bone #A89888 (gamma 1.15); resized 1920/960."
+  },
+  {
+    "file": "plates/xuanfang.webp",
+    "kind": "derived",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/b/bd/Xuanfang_Hold.png/revision/latest?cb=20260710170108&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Xuanfang_Hold.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Blue night recoloured: greyscale then duotone LUT ink #0E0C0D > #2A221D > bronze #6F5A4A > #A89888; resized 1920/960."
+  },
+  {
+    "file": "plates/xuanfang-sm.webp",
+    "kind": "derived",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/b/bd/Xuanfang_Hold.png/revision/latest?cb=20260710170108&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Xuanfang_Hold.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Blue night recoloured: greyscale then duotone LUT ink #0E0C0D > #2A221D > bronze #6F5A4A > #A89888; resized 1920/960."
+  },
+  {
+    "file": "art/cg-mengzhou.webp",
+    "kind": "official",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/f/ff/Simulacrum_of_the_Heart_CG_Hsin_and_Suoming_Talking_about_Mengzhou.png/revision/latest?cb=20261004111016&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Simulacrum_of_the_Heart_CG_Hsin_and_Suoming_Talking_about_Mengzhou.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Resized to 1600/800px wide, WebP; colour unchanged, no crop."
+  },
+  {
+    "file": "art/cg-mengzhou-sm.webp",
+    "kind": "official",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/f/ff/Simulacrum_of_the_Heart_CG_Hsin_and_Suoming_Talking_about_Mengzhou.png/revision/latest?cb=20261004111016&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Simulacrum_of_the_Heart_CG_Hsin_and_Suoming_Talking_about_Mengzhou.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Resized to 1600/800px wide, WebP; colour unchanged, no crop."
+  },
+  {
+    "file": "art/cg-festival.webp",
+    "kind": "official",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/3/3c/Simulacrum_of_the_Heart_CG_Suoming_and_Rover_Talking_at_Festival_%28Female%29.png/revision/latest?cb=20261004111008&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Simulacrum_of_the_Heart_CG_Suoming_and_Rover_Talking_at_Festival_(Female).png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Resized to 1600/800px wide, WebP; colour unchanged, no crop."
+  },
+  {
+    "file": "art/cg-festival-sm.webp",
+    "kind": "official",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/3/3c/Simulacrum_of_the_Heart_CG_Suoming_and_Rover_Talking_at_Festival_%28Female%29.png/revision/latest?cb=20261004111008&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Simulacrum_of_the_Heart_CG_Suoming_and_Rover_Talking_at_Festival_(Female).png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Resized to 1600/800px wide, WebP; colour unchanged, no crop."
+  },
+  {
+    "file": "art/icon.webp",
+    "kind": "official",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/b/bb/Resonator_Suoming.png/revision/latest?cb=20260930171029&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Resonator_Suoming.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Format conversion to WebP (256px, alpha); otherwise unchanged."
+  },
+  {
+    "file": "art/weapon.webp",
+    "kind": "official",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/b/b8/Weapon_Unspoken_Rue.png/revision/latest?cb=20260930170725&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Weapon_Unspoken_Rue.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Format conversion to WebP (256px, alpha); otherwise unchanged."
+  },
+  {
+    "file": "../favicon.png",
+    "kind": "derived",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/b/bb/Resonator_Suoming.png/revision/latest?cb=20260930171029&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Resonator_Suoming.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Resized to 64x64 PNG, alpha kept."
+  },
+  {
+    "file": "../apple-touch-icon.png",
+    "kind": "derived",
+    "source_url": "https://static.wikia.nocookie.net/wutheringwaves/images/b/bb/Resonator_Suoming.png/revision/latest?cb=20260930171029&format=original",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Resonator_Suoming.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Resized to 180x180 and flattened on #0E0C0D."
+  },
+  {
+    "file": "fan/chucky.webp",
+    "kind": "fan",
+    "source_url": "https://i.pximg.net/img-original/img/2026/09/03/20/58/38/149233086_p0.jpg",
+    "page_url": "https://www.pixiv.net/artworks/149233086",
+    "artist": "chucky",
+    "artist_url": "https://www.pixiv.net/users/97203524",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 1100px tall, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/chucky-sm.webp",
+    "kind": "fan",
+    "source_url": "https://i.pximg.net/img-original/img/2026/09/03/20/58/38/149233086_p0.jpg",
+    "page_url": "https://www.pixiv.net/artworks/149233086",
+    "artist": "chucky",
+    "artist_url": "https://www.pixiv.net/users/97203524",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 560px tall, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/tuthanh.webp",
+    "kind": "fan",
+    "source_url": "https://cdn.donmai.us/original/0e/ca/0eca34975d1d62c7f827606858a9833a.jpg",
+    "page_url": "https://x.com/TuThanh63407224/status/2072982493570167041",
+    "artist": "Tu Thanh",
+    "artist_url": "https://x.com/TuThanh63407224",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 1100px tall, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/tuthanh-sm.webp",
+    "kind": "fan",
+    "source_url": "https://cdn.donmai.us/original/0e/ca/0eca34975d1d62c7f827606858a9833a.jpg",
+    "page_url": "https://x.com/TuThanh63407224/status/2072982493570167041",
+    "artist": "Tu Thanh",
+    "artist_url": "https://x.com/TuThanh63407224",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 560px tall, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/lami.webp",
+    "kind": "fan",
+    "source_url": "https://i.pximg.net/img-original/img/2026/09/14/02/41/11/149645286_p0.jpg",
+    "page_url": "https://www.pixiv.net/artworks/149645286",
+    "artist": "lami",
+    "artist_url": "https://www.pixiv.net/users/86952625",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 1100px tall, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/lami-sm.webp",
+    "kind": "fan",
+    "source_url": "https://i.pximg.net/img-original/img/2026/09/14/02/41/11/149645286_p0.jpg",
+    "page_url": "https://www.pixiv.net/artworks/149645286",
+    "artist": "lami",
+    "artist_url": "https://www.pixiv.net/users/86952625",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 560px tall, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/hel1o.webp",
+    "kind": "fan",
+    "source_url": "https://i.pximg.net/img-original/img/2026/10/10/16/28/54/150677136_p0.png",
+    "page_url": "https://www.pixiv.net/artworks/150677136",
+    "artist": "hel1o",
+    "artist_url": "https://www.pixiv.net/users/111242656",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 1100px tall, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/hel1o-sm.webp",
+    "kind": "fan",
+    "source_url": "https://i.pximg.net/img-original/img/2026/10/10/16/28/54/150677136_p0.png",
+    "page_url": "https://www.pixiv.net/artworks/150677136",
+    "artist": "hel1o",
+    "artist_url": "https://www.pixiv.net/users/111242656",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 560px tall, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/ppot.webp",
+    "kind": "fan",
+    "source_url": "https://i.pximg.net/img-original/img/2026/10/13/19/00/42/150808971_p0.png",
+    "page_url": "https://www.pixiv.net/artworks/150808971",
+    "artist": "もるどり (ppot)",
+    "artist_url": "https://www.pixiv.net/users/49185277",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 1100px tall, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/ppot-sm.webp",
+    "kind": "fan",
+    "source_url": "https://i.pximg.net/img-original/img/2026/10/13/19/00/42/150808971_p0.png",
+    "page_url": "https://www.pixiv.net/artworks/150808971",
+    "artist": "もるどり (ppot)",
+    "artist_url": "https://www.pixiv.net/users/49185277",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 560px tall, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/mecha.webp",
+    "kind": "fan",
+    "source_url": "https://cdn.donmai.us/original/10/38/1038537cd90bdad4fccaeef8afb7fd4f.jpg",
+    "page_url": "https://www.pixiv.net/artworks/149436688",
+    "artist": "めちゃ (mecha / alswp)",
+    "artist_url": "https://www.pixiv.net/users/8919703",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 1600px wide, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/mecha-sm.webp",
+    "kind": "fan",
+    "source_url": "https://cdn.donmai.us/original/10/38/1038537cd90bdad4fccaeef8afb7fd4f.jpg",
+    "page_url": "https://www.pixiv.net/artworks/149436688",
+    "artist": "めちゃ (mecha / alswp)",
+    "artist_url": "https://www.pixiv.net/users/8919703",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 800px wide, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/pengren.webp",
+    "kind": "fan",
+    "source_url": "https://cdn.donmai.us/original/85/ad/85ad3f766dc17fe11fdcd17a93854beb.jpg",
+    "page_url": "https://www.bilibili.com/opus/1223323874145337397",
+    "artist": "烹饪嘶哑 (pengren_siya)",
+    "artist_url": "https://www.weibo.com/u/7531510299",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 1600px wide, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "fan/pengren-sm.webp",
+    "kind": "fan",
+    "source_url": "https://cdn.donmai.us/original/85/ad/85ad3f766dc17fe11fdcd17a93854beb.jpg",
+    "page_url": "https://www.bilibili.com/opus/1223323874145337397",
+    "artist": "烹饪嘶哑 (pengren_siya)",
+    "artist_url": "https://www.weibo.com/u/7531510299",
+    "changes": "Credited as-is: the whole image, uncropped, resized to 800px wide, WebP. No recolouring, retouching or other edits."
+  },
+  {
+    "file": "video/5mJgJC7GgkQ.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/5mJgJC7GgkQ/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=5mJgJC7GgkQ",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q82 at 1280x720 (native size), letterboxing kept as given."
+  },
+  {
+    "file": "video/0mwDm3U7m-w.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/0mwDm3U7m-w/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=0mwDm3U7m-w",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q82 at 1280x720 (native size), letterboxing kept as given."
+  },
+  {
+    "file": "video/NbZ943KYti0.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/NbZ943KYti0/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=NbZ943KYti0",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q82 at 1280x720 (native size), letterboxing kept as given."
+  },
+  {
+    "file": "video/nMa_e5ChL6w.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/nMa_e5ChL6w/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=nMa_e5ChL6w",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q82 at 1280x720 (native size), letterboxing kept as given."
+  },
+  {
+    "file": "video/xLWZ-bApa2c.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/xLWZ-bApa2c/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=xLWZ-bApa2c",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q82 at 1280x720 (native size), letterboxing kept as given."
+  },
+  {
+    "file": "video/nWk_AthLQ8Y.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/nWk_AthLQ8Y/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=nWk_AthLQ8Y",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q82 at 1280x720 (native size), letterboxing kept as given."
+  },
+  {
+    "file": "video/zRNaIQRx91c.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/zRNaIQRx91c/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=zRNaIQRx91c",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q82 at 1280x720 (native size), letterboxing kept as given."
+  },
+  {
+    "file": "tex/silk.webp",
+    "kind": "generated",
+    "source_url": null,
+    "page_url": null,
+    "artist": "AI-generated (openai/gpt-image-2.5-sunburst)",
+    "artist_url": null,
+    "changes": "Generated 1024x1024; low-frequency removed (wrap-padded Gaussian high-pass), made seamless by 4-way half-roll cross-fade, desaturated detail re-based on #0E0C0D with std ~2 levels; WebP q85 sharp-yuv.",
+    "prompt": "Seamless tileable texture of very dark ink-black raw silk and handmade mulberry paper fibres, fine random fibres and faint slub weave, near-uniform, extremely low contrast, no objects, no pattern motifs, no vignette, no text. Composition: flat top-down full-frame texture, even coverage edge to edge. Lighting: flat even diffuse lighting, no highlights, no shadows, no gradient. Style: photographic material scan, near-black #0E0C0D with very slight warm tint. 1:1, 1024x1024 (openai/gpt-image-2.5-sunburst via openrouter)"
+  },
+  {
+    "file": "art/weapon-pair.webp",
+    "kind": "official",
+    "source_url": "https://api-v2.encore.moe/api/en/weapon/21020107",
+    "page_url": "https://encore.moe/weapon/21020107",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "In-game large weapon render (umbrella scabbard and sword), PNG to WebP, alpha kept."
+  },
+  {
+    "file": "plates/scene.webp",
+    "kind": "official",
+    "source_url": "supplied by the site owner (wallhaven-212pky.jpg, 10240x5760 upscale of the official Suoming splash art)",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Suoming_Splash_Art.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Full splash scene resized to 2560x1440; used whole as the hero backdrop."
+  },
+  {
+    "file": "ui/stars-5.webp",
+    "kind": "official",
+    "source_url": "https://wutheringwaves.kurogames.com/website-preface/assets/rate-5-011125d3.webp",
+    "page_url": "https://wutheringwaves.kurogames.com/en/",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Unchanged."
+  },
+  {
+    "file": "ui/electro.webp",
+    "kind": "official",
+    "source_url": "data: URI inlined in https://wutheringwaves.kurogames.com/website-preface/assets/index-3f107781.js (vite asset src/assets/images/mobile/role/attr/attr_6.webp)",
+    "page_url": "https://wutheringwaves.kurogames.com/en/",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Decoded from the bundle data URI; unchanged."
+  },
+  {
+    "file": "ui/sword.webp",
+    "kind": "official",
+    "source_url": "data: URI inlined in https://wutheringwaves.kurogames.com/website-preface/assets/index-3f107781.js (vite asset src/assets/images/mobile/role/arms/xd.webp)",
+    "page_url": "https://wutheringwaves.kurogames.com/en/",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Decoded from the bundle data URI; unchanged."
+  },
+  {
+    "file": "ui/pill-gold.webp",
+    "kind": "official",
+    "source_url": "data: URI inlined in https://wutheringwaves.kurogames.com/website-preface/assets/index-3f107781.js (vite asset src/assets/images/desktop/role/attr-bg/suoming.webp)",
+    "page_url": "https://wutheringwaves.kurogames.com/en/",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Decoded from the bundle data URI; unchanged."
+  },
+  {
+    "file": "art/weapon-render.webp",
+    "kind": "official",
+    "source_url": "https://wutheringwaves.kurogames.com/website-preface/assets/suoming-c2312ead.webp",
+    "page_url": "https://wutheringwaves.kurogames.com/en/",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Unchanged."
+  },
+  {
+    "file": "art/weapon-render-sm.webp",
+    "kind": "official",
+    "source_url": "https://wutheringwaves.kurogames.com/website-preface/assets/suoming-c2312ead.webp",
+    "page_url": "https://wutheringwaves.kurogames.com/en/",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Resized to 900px wide."
+  },
+  {
+    "file": "art/weapon-card.webp",
+    "kind": "official",
+    "source_url": "https://wutheringwaves.kurogames.com/website-preface/assets/suoming-00a62d6e.webp",
+    "page_url": "https://wutheringwaves.kurogames.com/en/",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Unchanged."
+  },
+  {
+    "file": "plates/silhouette.webp",
+    "kind": "derived",
+    "source_url": "https://cdn.donmai.us/original/9d/47/9d477746e4f18a0f191e9b5384bc9b29.png",
+    "page_url": "https://drive.google.com/file/d/13JXT0WbI6u9XjkKMSbxuruMOzFN2ZhpC/view",
+    "artist": "noya (artbynv)",
+    "artist_url": "https://x.com/artbynv",
+    "changes": "Fan art by noya: red channel remapped to a darkened red/black LUT (#0E0C0D > #3A0A0C > #6E1214 > #9A3A36), keeping the original red/black graphic and the artist signature; resized 1920/960. Only darkening/palette mapping, composition untouched."
+  },
+  {
+    "file": "plates/silhouette-sm.webp",
+    "kind": "derived",
+    "source_url": "https://cdn.donmai.us/original/9d/47/9d477746e4f18a0f191e9b5384bc9b29.png",
+    "page_url": "https://drive.google.com/file/d/13JXT0WbI6u9XjkKMSbxuruMOzFN2ZhpC/view",
+    "artist": "noya (artbynv)",
+    "artist_url": "https://x.com/artbynv",
+    "changes": "Fan art by noya: red channel remapped to a darkened red/black LUT (#0E0C0D > #3A0A0C > #6E1214 > #9A3A36), keeping the original red/black graphic and the artist signature; resized 1920/960. Only darkening/palette mapping, composition untouched."
+  },
+  {
+    "file": "plates/scene-4k.webp",
+    "kind": "official",
+    "source_url": "supplied by the site owner (wallhaven-212pky.jpg, 10240x5760 upscale of the official Suoming splash art)",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Suoming_Splash_Art.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "Full splash scene resized to 3840x2160 for wide and high-density screens."
+  },
+  {
+    "file": "plates/scene-portrait.webp",
+    "kind": "official",
+    "source_url": "supplied by the site owner (wallhaven-212pky.jpg, 10240x5760 upscale of the official Suoming splash art)",
+    "page_url": "https://wutheringwaves.fandom.com/wiki/File:Suoming_Splash_Art.png",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "changes": "9:16 crop centred on Suoming (3240x5760 at x4114), resized to 1620x2880, for portrait screens."
+  },
+  {
+    "kind": "official",
+    "source_url": "https://wutheringwaves.kurogames.com/spine-file/role_suoming/c_suoming_01.png",
+    "page_url": "https://wutheringwaves.kurogames.com/en/",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "file": "spine/suoming-hd.webp",
+    "changes": "Official Spine atlas (2048px, parts at 0.28 scale) upscaled 4x to 8192px part by part with Real-ESRGAN x4plus-anime (tools/upscale_atlas.py): transparent pixels filled from the nearest opaque colour, edges replicated, alpha resized with Lanczos. Her 29 face parts are then repainted from the full-resolution official splash, warped per mesh triangle (tools/face_map.mjs), so her eyes match the painting. WebP q90."
+  },
+  {
+    "kind": "official",
+    "source_url": "https://wutheringwaves.kurogames.com/spine-file/role_suoming/c_suoming_01.png",
+    "page_url": "https://wutheringwaves.kurogames.com/en/",
+    "artist": "Kuro Games",
+    "artist_url": "https://wutheringwaves.kurogames.com/",
+    "file": "spine/suoming.webp",
+    "changes": "The 8192px atlas (upscaled, face repainted from the splash) reduced to 4096px for phones, smaller screens and GPUs without 8192px textures; WebP q90."
+  },
+  {
+    "file": "video/UBnxmZINwic.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/UBnxmZINwic/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=UBnxmZINwic",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q84 at 1280x720."
+  },
+  {
+    "file": "video/0r3GG-fdvx0.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/0r3GG-fdvx0/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=0r3GG-fdvx0",
+    "artist": "鳴潮 (Wuthering Waves)公式",
+    "artist_url": "https://www.youtube.com/channel/UCGc93NguHRwzv1Rw9MyIcxQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q84 at 1280x720."
+  },
+  {
+    "file": "video/AvS_afduMds.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/AvS_afduMds/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=AvS_afduMds",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q84 at 1280x720."
+  },
+  {
+    "file": "video/ETNxNQTAjPU.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/ETNxNQTAjPU/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=ETNxNQTAjPU",
+    "artist": "鳴潮 (Wuthering Waves)公式",
+    "artist_url": "https://www.youtube.com/channel/UCGc93NguHRwzv1Rw9MyIcxQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q84 at 1280x720."
+  },
+  {
+    "file": "video/mEB7-q0W1sE.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/mEB7-q0W1sE/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=mEB7-q0W1sE",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q84 at 1280x720."
+  },
+  {
+    "file": "video/JvkRmzXrYTg.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/JvkRmzXrYTg/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=JvkRmzXrYTg",
+    "artist": "鳴潮 (Wuthering Waves)公式",
+    "artist_url": "https://www.youtube.com/channel/UCGc93NguHRwzv1Rw9MyIcxQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q84 at 1280x720."
+  }
+]
