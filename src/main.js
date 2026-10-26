@@ -263,6 +263,8 @@ function showing() {
     title: ja ? c.dataset.jaTitle : $('.deck__title', c).textContent,
     thumb: ja ? `/assets/video/${c.dataset.jaVideo}.webp` : $('img', c).src,
     lang: ja ? 'ja' : $('.deck__title', c).lang,
+    date: ja && c.dataset.jaDate ? c.dataset.jaDate : c.dataset.date,
+    dur: ja && c.dataset.jaDur ? c.dataset.jaDur : c.dataset.dur,
   };
 }
 
@@ -276,7 +278,7 @@ frameBtn.addEventListener('click', () => {
 
 function showVideo(i, scroll = true) {
   videoIndex = Math.max(0, Math.min(cards.length - 1, i));
-  const { c, title, thumb, lang } = showing();
+  const { c, title, thumb, lang, date, dur } = showing();
   cards.forEach((k) => k.setAttribute('aria-pressed', String(k === c)));
   if (liveFrame) { liveFrame.replaceWith(frameBtn); liveFrame = null; }
   $('.player__thumb', player).src = thumb;
@@ -284,9 +286,9 @@ function showVideo(i, scroll = true) {
   if (lang) $('.player__title', player).lang = lang; else $('.player__title', player).removeAttribute('lang');
   $('.player__voice', player).hidden = !c.dataset.jaVideo;
   voiceBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.voice === voice)));
-  $('time', player).dateTime = c.dataset.date;
-  $('time', player).textContent = c.dataset.date;
-  $('.player__dur', player).textContent = c.dataset.dur;
+  $('time', player).dateTime = date;
+  $('time', player).textContent = date;
+  $('.player__dur', player).textContent = dur;
   $('.deck__now').textContent = videoIndex + 1;
   prevBtn.disabled = videoIndex === 0;
   nextBtn.disabled = videoIndex === cards.length - 1;

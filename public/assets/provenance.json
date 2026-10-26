@@ -503,5 +503,23 @@
     "artist": "鳴潮 (Wuthering Waves)公式",
     "artist_url": "https://www.youtube.com/channel/UCGc93NguHRwzv1Rw9MyIcxQ",
     "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q84 at 1280x720."
+  },
+  {
+    "file": "video/2xzPrkJbTr0.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/2xzPrkJbTr0/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=2xzPrkJbTr0",
+    "artist": "Wuthering Waves",
+    "artist_url": "https://www.youtube.com/channel/UC0Bi5KMcECRVYis5Gb_ZYZQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q84 at 1280x720."
+  },
+  {
+    "file": "video/9uAPGEMcW38.webp",
+    "kind": "official",
+    "source_url": "https://i.ytimg.com/vi/9uAPGEMcW38/maxresdefault.jpg",
+    "page_url": "https://www.youtube.com/watch?v=9uAPGEMcW38",
+    "artist": "鳴潮 (Wuthering Waves)公式",
+    "artist_url": "https://www.youtube.com/channel/UCGc93NguHRwzv1Rw9MyIcxQ",
+    "changes": "YouTube maxresdefault thumbnail, self-hosted; WebP q84 at 1280x720."
   }
 ]
