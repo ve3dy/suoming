@@ -7,11 +7,12 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "find dist \\( -name '*.webp.json' -o -name 'provenance.json' \\) -delete",
     "preview": "vite preview"
   },
   "keywords": [],
   "type": "module",
-  "private": "true",
+  "private": true,
   "devDependencies": {
     "vite": "^8.3.4"
   },
